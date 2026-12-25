@@ -1,19 +1,38 @@
 class Solution:
+
     def encode(self, strs: List[str]) -> str:
-        encoded = ""
+        res1 = ""
         for word in strs:
-            encoded += str(len(word)) + "#" + word
-        return encoded
+            length  = len(word)
+            res1 += str(length)
+            res1 += "#"
+            res1 += word 
+        print(res1)
+        return res1
+            
+
 
     def decode(self, s: str) -> List[str]:
-        result = []
+        arr = []
         i = 0
+        j = 0
+        length = len(s)
 
-        while i < len(s):
-            j = s.find("#", i)
-            length = int(s[i:j])
-            word = s[j + 1 : j + 1 + length]
-            result.append(word)
-            i = j + 1 + length
+        while j < length:
+            if s[j] == "#":
+                n = int(s[i:j])
+                arr.append(s[j + 1:j + 1 + n])
 
-        return result
+                i = j + 1 + n
+                j = i
+            else:
+                j += 1
+
+        return arr
+
+
+
+
+
+
+
